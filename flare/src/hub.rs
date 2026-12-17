@@ -8578,10 +8578,9 @@ pub(crate) mod tests {
                 ..Default::default()
             };
             let routes = core_routes(source_root, "sel/model", "tp1");
-            let (endpoint, worker, log) = mock_hub_counted(routes);
+            let (endpoint, _worker, log) = mock_hub_counted_patient(routes);
             let (first, cold) =
                 counted_download_entry(&endpoint, "sel/model", &options, &publishers[0], &log);
-            worker.join().unwrap();
             let first_id = first.id().to_owned();
             let blobs = blob_count(&model_root);
             let entry_directory = first.directory().to_owned();
@@ -8638,7 +8637,7 @@ pub(crate) mod tests {
             }
 
             let routes = core_routes(source_root, "sel/model", "tp1");
-            let (endpoint, worker, log) = mock_hub_counted(routes);
+            let (endpoint, _worker, log) = mock_hub_counted_patient(routes);
             let (repaired, warm) =
                 counted_download_entry(&endpoint, "sel/model", &options, &publishers[0], &log);
             assert_ne!(
@@ -8699,7 +8698,6 @@ pub(crate) mod tests {
             );
             drop(first);
             drop(repaired);
-            worker.join().unwrap();
         }
         assert_eq!(std::fs::read(&primary).unwrap(), source_primary);
     }
